@@ -7,4 +7,4 @@ alwaysApply: false
 # utils.ts (component-local)
 
 - Pure functions for this component only.
-- Shared cross-component helpers belong in `src/package/ui/utils/`.
+- Shared cross-component helpers belong in `package/ui/utils/`.

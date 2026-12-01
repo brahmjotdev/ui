@@ -5,8 +5,8 @@
 | Status   | Shipped                                     |
 | Pattern  | `compound`                                  |
 | Spec     | `specs/components/scroll-area.md`           |
-| Headless | `src/package/ui/components/scroll-area/`    |
-| CLI      | `src/cli/components/scroll-area.tsx`        |
+| Headless | `package/ui/components/scroll-area/`    |
+| CLI      | `cli/components/scroll-area.tsx`        |
 | Docs     | `src/app/(content)/components/scroll-area/` |
 
 ---
@@ -163,7 +163,7 @@ Scrollbar `data-state` is presence lifecycle (like Collapsible Content). Corner 
 
 Same props as headless. No variant or size props.
 
-Visual defaults in `src/cli/components/scroll-area.tsx`:
+Visual defaults in `cli/components/scroll-area.tsx`:
 
 - Scrollbar: vertical track `w-1` along the right; horizontal track `h-1` along the bottom
 - Thumb: rounded, `bg-foreground/25`, hover `bg-foreground/50`
@@ -184,7 +184,7 @@ Visual defaults in `src/cli/components/scroll-area.tsx`:
 ## File map
 
 ```
-src/package/ui/components/scroll-area/
+package/ui/components/scroll-area/
   context/
     types.ts
     context.tsx
@@ -202,7 +202,7 @@ src/package/ui/components/scroll-area/
     attrs.ts types.ts corner.tsx index.ts
   index.ts
   scroll-area.test.tsx
-src/cli/components/scroll-area.tsx
+cli/components/scroll-area.tsx
 src/app/(content)/components/scroll-area/
 ```
 

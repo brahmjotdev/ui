@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Advisor challenge
 
-When drafting specs or writing/reviewing `src/package`, `src/cli`, or docs demos:
+When drafting specs or writing/reviewing `package`, `cli`, or docs demos:
 
 - Load matching project skills (react, typescript, a11y, modern-web) **while generating**, not only on review.
 - Push back on outdated APIs or anti-patterns in the **chunk plan** before coding if the MD asks for them.

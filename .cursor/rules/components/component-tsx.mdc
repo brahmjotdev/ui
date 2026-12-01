@@ -1,6 +1,6 @@
 ---
 description: Main component tsx — bind a11y/attrs/types via mergeProps and useRender
-globs: src/package/ui/components/**/*.tsx
+globs: package/ui/components/**/*.tsx
 alwaysApply: false
 ---
 

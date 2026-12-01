@@ -4,31 +4,31 @@ import nextTs from "eslint-config-next/typescript";
 
 const layerZones = [
   {
-    target: "./src/package",
-    from: "./src/cli",
+    target: "./package",
+    from: "./cli",
     message:
-      "Headless src/package cannot import src/cli. Styled code imports @cerevialabs/ui.",
+      "Headless package cannot import cli. Styled code imports @cerevialabs/ui.",
   },
   {
-    target: "./src/package",
+    target: "./package",
     from: "./src/docs",
-    message: "Headless src/package cannot import src/docs.",
+    message: "Headless package cannot import src/docs.",
   },
   {
-    target: "./src/package",
+    target: "./package",
     from: "./src/app",
-    message: "Headless src/package cannot import src/app.",
+    message: "Headless package cannot import src/app.",
   },
   {
-    target: "./src/cli",
+    target: "./cli",
     from: "./src/docs",
     message:
-      "src/cli cannot import src/docs. Docs compose the CLI; the CLI wraps headless.",
+      "cli cannot import src/docs. Docs compose the CLI; the CLI wraps headless.",
   },
   {
-    target: "./src/cli",
+    target: "./cli",
     from: "./src/app",
-    message: "src/cli cannot import src/app. App routes compose the CLI.",
+    message: "cli cannot import src/app. App routes compose the CLI.",
   },
   {
     target: "./src/docs",

@@ -18,7 +18,7 @@
 | -     | Scroll Area | Shipped | [scroll-area.md](./scroll-area.md) |
 | -     | Accordion   | Shipped | [accordion.md](./accordion.md)     |
 
-**Shared utils (not catalog components):** e.g. `usePresence` at `src/package/ui/utils/use-presence.ts` — no per-util Spec MDs; see package source + tests.
+**Shared utils (not catalog components):** e.g. `usePresence` at `package/ui/utils/use-presence.ts` — no per-util Spec MDs; see package source + tests.
 
 ## Backlog (outside current 0.x — do not implement without product scope change)
 

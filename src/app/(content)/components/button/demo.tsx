@@ -2,7 +2,7 @@
 // IMPORTS
 // ------------------------------------------------
 
-import { Button } from "@/cli/components";
+import { Button } from "@cli/components";
 
 // ------------------------------------------------
 // DEMO

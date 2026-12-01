@@ -2,31 +2,17 @@
 // ------------------------------------------------
 // TAILWIND + THEME TOKENS
 // Referenced by docs/styles.css (no docs import — avoids recursion)
+// Color aliases come from cli/styles/color-tokens.css
 // ------------------------------------------------
 */
 
 @import "tailwindcss";
+@import "../../cli/styles/color-tokens.css";
 
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-sans-flex: var(--font-google-sans-flex);
-
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-accent: var(--accent);
-  --color-danger: var(--danger);
-  --color-warning: var(--warning);
-  --color-success: var(--success);
-  --color-info: var(--info);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --color-ring: var(--ring);
 
   --z-index-button: 10;
   --z-index-floating: 20;

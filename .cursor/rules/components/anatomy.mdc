@@ -1,12 +1,12 @@
 ---
 description: Headless component file set — single flat folder vs compound part + context folders
-globs: src/package/ui/components/**/*
+globs: package/ui/components/**/*
 alwaysApply: false
 ---
 
 # Component anatomy
 
-Path: `src/package/ui/components/<name>/` (groups nest: `charts/bar/`).
+Path: `package/ui/components/<name>/` (groups nest: `charts/bar/`).
 
 ## Single
 

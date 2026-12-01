@@ -14,7 +14,7 @@ import {
 
 import { ChevronDown } from "lucide-react";
 
-import { Collapsible } from "@/cli/components";
+import { Collapsible } from "@cli/components";
 import type { DocsAPI, DocsAPIA11y, DocsAPIAttr, DocsAPIProp } from "../types";
 import { APIName, TypeTokens } from "./type-tokens";
 

@@ -2,7 +2,7 @@
 // IMPORTS
 // ------------------------------------------------
 
-import { ScrollArea } from "@/cli/components";
+import { ScrollArea } from "@cli/components";
 
 // ------------------------------------------------
 // DEMO

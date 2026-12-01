@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Vitest
 
-- Colocate: `src/package/ui/components/<name>/<name>.test.tsx`
+- Colocate: `package/ui/components/<name>/<name>.test.tsx`
 - Docs-kit pure helpers may add `src/docs/*.test.ts` (included in Vitest)
 - Required before marking part/component **Completed**
 - Assert roles, state, keyboard, data/aria attrs — not className snapshots
