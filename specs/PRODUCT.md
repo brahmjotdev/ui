@@ -12,12 +12,12 @@ Teams need a broad, accessible React component set that is headless by default a
 
 ## Versioning
 
-One number for the git tag, `@cerevialabs/ui`, and `@cerevialabs/cli`. Current number: `0.5.0`.
+One number for the git tag, `@cerevialabs/ui`, and `@cerevialabs/ui-cli`. Current number: `0.5.1`.
 
 | What landed on `main`                                                                         | Bump  | Example           |
 | --------------------------------------------------------------------------------------------- | ----- | ----------------- |
-| A shipped catalog component, or a new public surface (npm export, CLI command, shipped theme) | minor | `0.5.0` → `0.6.0` |
-| Fix, chore, docs, rules                                                                       | patch | `0.5.0` → `0.5.1` |
+| A shipped catalog component, or a new public surface (npm export, CLI command, shipped theme) | minor | `0.5.1` → `0.6.0` |
+| Fix, chore, docs, rules                                                                       | patch | `0.5.1` → `0.5.2` |
 | Package ready                                                                                 | major | `1.0.0`           |
 
 **Package ready** means every component in [INDEX.md](./components/INDEX.md) is Shipped through the headless package and the CLI, and that public API is the one we keep stable. The first npm publish is still `0.x`. It is not `1.0.0`.
@@ -44,7 +44,7 @@ The bump is part of the commit that lands on `main`. A feature branch does not c
 - Shared utils (`mergeProps`, `useRender`, `dataAttrs`, `applyA11y`, `applyAttrs`, `useControllableState`, `usePresence`, …)
 - Vitest colocated with headless components and utils
 - Agent rules + skills for build-from-MD workflow
-- Publish `@cerevialabs/ui` and `@cerevialabs/cli` from this repo (see Distribution)
+- Publish `@cerevialabs/ui` and `@cerevialabs/ui-cli` from this repo (see Distribution)
 
 ## Current / 0.x out of scope
 
@@ -70,11 +70,11 @@ The bump is part of the commit that lands on `main`. A feature branch does not c
 
 Headless behavior is the npm package. Styled components and one theme ship inside the CLI package. `add` copies those files into the user's project. The docs site is not the install source.
 
-Headless source is `package/ui`. Styled templates are `cli/components`. The headless `build/`, `cli/styles/`, `@cerevialabs/cli`, and the fresh Next.js proof have landed. Extra themes and a custom paste stay parked in [NOTES.md](./NOTES.md) until the catalog is enough for an app. Target layout:
+Headless source is `package/ui`. Styled templates are `cli/components`. The headless `build/`, `cli/styles/`, `@cerevialabs/ui-cli`, and the fresh Next.js proof have landed. Extra themes and a custom paste stay parked in [NOTES.md](./NOTES.md) until the catalog is enough for an app. Target layout:
 
 ```
 package/ui/          # @cerevialabs/ui — source, package.json, compiled build/
-cli/                 # @cerevialabs/cli
+cli/                 # @cerevialabs/ui-cli
   components/        # styled templates the CLI copies
   styles/
     globals.css      # z-index and breakpoint tokens
@@ -97,7 +97,7 @@ Public entries, matching how this repo already imports:
 
 ### CLI
 
-Bin: `cerevia`. Package: `@cerevialabs/cli`. Same version as `@cerevialabs/ui`.
+Bin: `cerevia`. Package: `@cerevialabs/ui-cli`. Same version as `@cerevialabs/ui`.
 
 `init` writes `cerevia.json` in the user's project. It records where files go. Omitted paths use these defaults:
 

@@ -1,6 +1,6 @@
 {
-  "name": "@cerevialabs/cli",
-  "version": "0.5.0",
+  "name": "@cerevialabs/ui-cli",
+  "version": "0.5.1",
   "private": true,
   "type": "module",
   "scripts": {

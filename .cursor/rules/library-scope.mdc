@@ -15,7 +15,7 @@ Internal (no docs/CLI product): **Disclosure** — Collapsible and Accordion ite
 
 Out of scope unless PRODUCT.md changes: rest of INDEX backlog, Fallow as a CI gate (local `npm run fallow` OK).
 
-In scope from PRODUCT Distribution: publish `@cerevialabs/ui` and `@cerevialabs/cli` (`init`, `add`). Styled files and one neutral `theme.css` ship inside the CLI package. Extra themes stay parked in `specs/NOTES.md`. No remote component registry.
+In scope from PRODUCT Distribution: publish `@cerevialabs/ui` and `@cerevialabs/ui-cli` (`init`, `add`). Styled files and one neutral `theme.css` ship inside the CLI package. Extra themes stay parked in `specs/NOTES.md`. No remote component registry.
 
 Semver: one number for the git tag and both packages. Shipped component or new public surface → **minor**. Fix, chore, docs, rules → **patch**. `1.0.0` when the full INDEX is Shipped through package and CLI. First npm publish stays `0.x`. npm `latest` publishes from `main` only.
 
