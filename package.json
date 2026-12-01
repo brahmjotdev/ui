@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "build:ui": "npm run build -w @cerevialabs/ui",
-    "build:cli": "npm run build -w @cerevialabs/cli",
+    "build:cli": "npm run build -w @cerevialabs/ui-cli",
     "proof": "npm run build:ui && npm run build:cli && node scripts/proof-next.mjs",
     "start": "next start",
     "lint": "eslint",

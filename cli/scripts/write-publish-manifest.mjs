@@ -21,7 +21,7 @@ const manifest = {
   version: source.version,
   type: "module",
   bin: {
-    cerevia: "./cli.js",
+    cerevia: "cli.js",
   },
 };
 

@@ -25,7 +25,7 @@ Skip `develop` and `release/*`. npm publish is a git tag on `main`, not a releas
 
 ## Release
 
-Version rules live in `specs/PRODUCT.md`. The bump is on the commit that lands on `main`. Pushing a feature branch does not publish to npm and does not create a dist-tag. npm `latest` matches the git tag `vX.Y.Z` on `main`, and `@cerevialabs/ui` and `@cerevialabs/cli` carry that same number. Docs previews build from the branch source.
+Version rules live in `specs/PRODUCT.md`. The bump is on the commit that lands on `main`. Pushing a feature branch does not publish to npm and does not create a dist-tag. npm `latest` matches the git tag `vX.Y.Z` on `main`, and `@cerevialabs/ui` and `@cerevialabs/ui-cli` carry that same number. Docs previews build from the branch source.
 
 ## Task switch
 

@@ -35,7 +35,7 @@ In the user project, `theme.css` holds colors, z-index, and breakpoints. `global
 
 ## Chunk 4 — CLI
 
-Landed. Package `@cerevialabs/cli`, bin `cerevia`, same version as `@cerevialabs/ui`. Init does not edit the user's CSS entry. It prints the `theme.css` and `globals.css` imports. If `@cerevialabs/ui` is already a dependency, init leaves it out of the install. Tests use a temp directory and do not call npm.
+Landed. Package `@cerevialabs/ui-cli`, bin `cerevia`, same version as `@cerevialabs/ui`. Init does not edit the user's CSS entry. It prints the `theme.css` and `globals.css` imports. If `@cerevialabs/ui` is already a dependency, init leaves it out of the install. Tests use a temp directory and do not call npm.
 
 - `cerevia init` writes `cerevia.json`. Defaults: `components` → `components/ui`, `styles` → `styles`. Installs `@cerevialabs/ui`, `cn`, and `lucide-react`. Writes `globals.css`, `color-tokens.css`, and `theme.css`. `globals.css` imports `color-tokens.css` from the same directory.
 - `cerevia add <component…>` copies those styled templates. Accordion and Collapsible also copy Button, because their templates import it.
@@ -54,4 +54,4 @@ Parked. One neutral `theme.css` until the catalog is enough for an app. The extr
 
 ## Chunk 7 — Publish
 
-The preview is confirmed and `main` is `0.5.0`. Tag `v0.5.0` on `main` only, then publish `@cerevialabs/ui` and `@cerevialabs/cli` to npm `latest` at that same number. Needs an npm login for the `@cerevialabs` scope. Feature branches do not publish and do not get a dist-tag.
+The preview is confirmed and `main` is `0.5.0`. Tag `v0.5.0` on `main` only, then publish `@cerevialabs/ui` and `@cerevialabs/ui-cli` to npm `latest` at that same number. Needs an npm login for the `@cerevialabs` scope. Feature branches do not publish and do not get a dist-tag.

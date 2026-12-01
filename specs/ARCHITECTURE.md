@@ -90,13 +90,13 @@ Attrs/a11y: declarative config + `applyAttrs` / `applyA11y` utils (functions OK 
 
 Styled React files under `cli/components/`. Docs and app import that barrel as `@cli/components`. Variants, sizes, visuals live here. Behavior and a11y stay in headless. Catalog components ship both surfaces unless the spec says headless-only or styled-only. Import `cn` / `lucide-react` directly.
 
-The CLI binary, `cerevia.json`, and shipped styles are specified in [PRODUCT.md](./PRODUCT.md) Distribution. Docs-site demos keep importing the templates in this repo. User projects get copies from `@cerevialabs/cli`.
+The CLI binary, `cerevia.json`, and shipped styles are specified in [PRODUCT.md](./PRODUCT.md) Distribution. Docs-site demos keep importing the templates in this repo. User projects get copies from `@cerevialabs/ui-cli`.
 
 ## Publish layout
 
 Headless source is `package/ui`. Styled templates are `cli/components`. Compiled `build/`, `cli/styles/`, and the CLI package are specified in [DISTRIBUTION.md](./DISTRIBUTION.md).
 
-Publish target: `package/ui` for `@cerevialabs/ui` (source plus compiled `build/`) and `cli/` for `@cerevialabs/cli` (`components/` plus `styles/globals.css`, `styles/color-tokens.css`, and `styles/theme.css`). Explicit exports: `@cerevialabs/ui/components`, `@cerevialabs/ui/components/<name>`, `@cerevialabs/ui/utils`. No export for `internal/disclosure`. ESM, `.d.ts`, `"sideEffects": false`. Peers `react` and `react-dom` 19.
+Publish target: `package/ui` for `@cerevialabs/ui` (source plus compiled `build/`) and `cli/` for `@cerevialabs/ui-cli` (`components/` plus `styles/globals.css`, `styles/color-tokens.css`, and `styles/theme.css`). Explicit exports: `@cerevialabs/ui/components`, `@cerevialabs/ui/components/<name>`, `@cerevialabs/ui/utils`. No export for `internal/disclosure`. ESM, `.d.ts`, `"sideEffects": false`. Peers `react` and `react-dom` 19.
 
 ## Docs site vs docs kit
 

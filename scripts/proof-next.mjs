@@ -81,7 +81,7 @@ async function writeApp(appDir, uiTarball, cliTarball) {
           start: "next start",
         },
         dependencies: {
-          "@cerevialabs/cli": `file:${cliTarball}`,
+          "@cerevialabs/ui-cli": `file:${cliTarball}`,
           "@cerevialabs/ui": `file:${uiTarball}`,
           "@tailwindcss/turbopack": "^4",
           next: "^16.4.6",
@@ -256,7 +256,7 @@ async function main() {
       );
     }
 
-    const cliBin = join(appDir, "node_modules/@cerevialabs/cli/cli.js");
+    const cliBin = join(appDir, "node_modules/@cerevialabs/ui-cli/cli.js");
     await run(process.execPath, [cliBin, "init"], appDir);
     await run(process.execPath, [cliBin, "add", "button", "accordion"], appDir);
 
