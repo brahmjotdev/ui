@@ -30,7 +30,7 @@ Keep each item about the work in that commit. Leave out files that are not in it
 ```
 Add layer boundaries to ESLint.
 
-- Reject imports from src/cli, src/docs, and src/app inside src/package
+- Reject imports from cli, src/docs, and src/app inside package
 - Allow src/docs to import src/app only at (content)/nav.ts
 - "import/no-restricted-paths" is the rule that enforces it
 ```

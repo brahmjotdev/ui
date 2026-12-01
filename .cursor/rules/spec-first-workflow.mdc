@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Spec-first workflow
 
-1. No `src/package` / `src/cli` code for a **component** until its MD is **Spec Ready** (DoR checked).
+1. No `package/ui` / `cli` code for a **component** until its MD is **Spec Ready** (DoR checked).
 2. Compound: freeze **all** parts in the MD before coding Root.
 3. Primary prompt: user points at MD → chunked plan → **one chunk per turn** → verify → wait. All chunks for that component stay on `component/<name>` (see `branch-per-change`).
 4. Mid-build API changes: update the MD **before** code.
@@ -14,4 +14,4 @@ alwaysApply: true
 7. Do not run rival/break per chunk.
 8. A later change to a Shipped component stays off `main` until `npm test` and `npm run typecheck` pass and that change is reviewed. Re-run rival + break when it changes public API, a11y, or behavior, and record the result in the component MD. A docs-only or comment-only edit still does not merge while those commands fail.
 9. Ship only that change’s files. Spec or code for another component does not ride along.
-10. **No Spec Draft MDs for package utils** (`src/package/ui/utils`). Utils = TypeScript + colocated tests; consumer component MDs name imports. Do not create one-off util specs.
+10. **No Spec Draft MDs for package utils** (`package/ui/utils`). Utils = TypeScript + colocated tests; consumer component MDs name imports. Do not create one-off util specs.

@@ -5,8 +5,8 @@
 | Status   | Not Started \| Spec Draft \| Spec Ready \| In Progress \| Completed \| In Review \| Shipped \| Archived \| Deprecated |
 | Pattern  | `single` \| `compound`                                                                                                |
 | Spec     | `specs/components/<name>.md`                                                                                          |
-| Headless | `src/package/ui/components/<name>/`                                                                                   |
-| CLI      | `src/cli/components/<name>.tsx` (default both; omit only when the spec says headless-only or styled-only)             |
+| Headless | `package/ui/components/<name>/`                                                                                   |
+| CLI      | `cli/components/<name>.tsx` (default both; omit only when the spec says headless-only or styled-only)             |
 | Docs     | `src/app/(content)/components/<name>/`                                                                                |
 
 ---
@@ -86,26 +86,26 @@ Mark **Spec Ready** only when all are checked:
 **Single:**
 
 ```
-src/package/ui/components/<name>/
+package/ui/components/<name>/
   a11y.ts
   attrs.ts
   types.ts
   <name>.tsx
   index.ts
   <name>.test.tsx
-src/cli/components/<name>.tsx   # if styled
+cli/components/<name>.tsx   # if styled
 ```
 
 **Compound:**
 
 ```
-src/package/ui/components/<name>/
+package/ui/components/<name>/
   context/           # types, context.tsx (Provider), hooks, index — sibling, not under root/
   root/              # anatomy files; composes Provider
   <part>/            # trigger, content, … (+ optional part-local hooks.ts)
   index.ts
   <name>.test.tsx
-src/cli/components/<name>.tsx
+cli/components/<name>.tsx
 ```
 
 ---

@@ -19,6 +19,9 @@
 
 # production
 /build
+package/ui/build
+cli/build
+*.tgz
 
 # misc
 .DS_Store

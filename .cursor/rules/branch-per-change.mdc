@@ -10,18 +10,22 @@ alwaysApply: true
 ## Prefixes
 
 - `component/<name>` — one catalog component from first code through Shipped: its spec updates, headless, CLI, and docs. Every chunk stays on this branch. Disclosure uses `component/disclosure`.
-- `spec/<name>` — the component MD only, through Spec Ready. No `src/package` or `src/cli` code.
+- `spec/<name>` — the component MD only, through Spec Ready. No `package/ui` or `cli` code.
 - `fix/<slug>` — a defect in something already on `main`, including a util bug. A util that exists only for a component in progress stays on that `component/` branch.
 - `refactor/<slug>` — a behavior-preserving change to something already on `main`.
 - `chore/<slug>` — rules, skills, tooling, deps, and docs-site chrome that is not part of a component.
 
-Skip `develop` and `release/*` while the package is unpublished `0.x`.
+Skip `develop` and `release/*`. npm publish is a git tag on `main`, not a release branch.
 
 ## What “ship” means
 
 - **Ship to the branch:** create the branch if needed and commit only that change’s files. The message follows `commit-messages`: a subject plus a body. Then push that branch to GitHub. Do not wait to be asked. The push is what generates the preview.
 - **Ship to `main`:** merge only after the user has seen that preview and confirmed it. A component also needs **Shipped** (rival + break recorded, tests passing) or a waiver in the MD. Shipped in the MD is not that confirmation. A later change to that component merges only after that change is tested and reviewed (`spec-first-workflow`) and the user confirms its preview. Then delete the branch. The merge contains that change’s files only. The commit on `main` is `Ship …` or `Fix …`, with a body (`commit-messages`). Do not title it `Merge … into main`.
 - The next change to the same area is a new branch (`fix/button-focus-ring`). Leave the old branch deleted.
+
+## Release
+
+Version rules live in `specs/PRODUCT.md`. The bump is on the commit that lands on `main`. Pushing a feature branch does not publish to npm and does not create a dist-tag. npm `latest` matches the git tag `vX.Y.Z` on `main`, and `@cerevialabs/ui` and `@cerevialabs/cli` carry that same number. Docs previews build from the branch source.
 
 ## Task switch
 

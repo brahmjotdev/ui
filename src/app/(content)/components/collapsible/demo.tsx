@@ -2,7 +2,7 @@
 // IMPORTS
 // ------------------------------------------------
 
-import { Collapsible } from "@/cli/components";
+import { Collapsible } from "@cli/components";
 
 import { ChevronDown } from "lucide-react";
 

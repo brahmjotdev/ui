@@ -5,7 +5,7 @@
 | Status   | Completed                                                                 |
 | Pattern  | `compound`                                                                |
 | Spec     | `specs/components/internal/disclosure.md`                                 |
-| Headless | `src/package/ui/components/internal/disclosure/` (internal — not catalog) |
+| Headless | `package/ui/components/internal/disclosure/` (internal — not catalog) |
 | CLI      | None (consumers: Collapsible / Accordion CLI)                             |
 | Docs     | None as product page (document via Collapsible / Accordion)               |
 
@@ -122,7 +122,7 @@ Collapsible / Accordion are thin naming/attrs facades over Disclosure; size meas
 
 **Hooks (part `hooks.ts`):** `useDisclosureContentState`, `useDisclosureContentSize` (role-split; not one bag hook).
 
-Export: `Disclosure.Root`, `.Trigger`, `.Content` + named prop types. **Not** re-exported from [`components/index.ts`](../../../src/package/ui/components/index.ts). Collapsible deep-imports from `components/internal/disclosure`. Locked.
+Export: `Disclosure.Root`, `.Trigger`, `.Content` + named prop types. **Not** re-exported from [`components/index.ts`](../../../package/ui/components/index.ts). Collapsible deep-imports from `components/internal/disclosure`. Locked.
 
 ---
 
@@ -156,7 +156,7 @@ Export: `Disclosure.Root`, `.Trigger`, `.Content` + named prop types. **Not** re
 ## File map
 
 ```
-src/package/ui/components/internal/disclosure/
+package/ui/components/internal/disclosure/
   context/
     types.ts
     context.tsx

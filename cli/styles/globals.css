@@ -1,0 +1,20 @@
+/* 
+// ------------------------------------------------
+// TAILWIND + THEME TOKENS
+// Values live in a theme file. This file does not import one.
+// ------------------------------------------------
+*/
+
+@import "tailwindcss";
+@import "./color-tokens.css";
+
+@theme inline {
+  --z-index-button: var(--z-button);
+  --z-index-floating: var(--z-floating);
+
+  --breakpoint-sm: var(--screen-sm);
+  --breakpoint-md: var(--screen-md);
+  --breakpoint-lg: var(--screen-lg);
+  --breakpoint-xl: var(--screen-xl);
+  --breakpoint-2xl: var(--screen-2xl);
+}

@@ -3,16 +3,16 @@
 ## Monorepo layout (single repo)
 
 ```
+package/ui/            # @cerevialabs/ui — headless source
+  components/          # One folder per component
+  utils/               # Shared headless helpers
+  libs/                # Re-exports of libs used to *build* headless behavior (e.g. Floating UI)
+cli/
+  components/          # Styled templates
 src/
-  package/ui/          # Headless publishable surface (@cerevialabs/ui/*)
-    components/        # One folder per component
-    utils/             # Shared headless helpers
-    libs/              # Re-exports of libs used to *build* headless behavior (e.g. Floating UI)
-  cli/                 # Styled wrappers / future CLI templates
-    components/
   docs/                # Docs-kit UI (Preview, Props table, etc.) used by app pages — not the product library
   app/                 # Docs website routes (Next.js App Router)
-  styles/              # Global CSS / tokens
+  styles/              # Docs-site CSS / tokens
 specs/                 # Product, architecture, component contracts
 .cursor/rules/         # Agent hard law
 .cursor/skills/        # Agent personas / workflows
@@ -21,9 +21,10 @@ specs/                 # Product, architecture, component contracts
 Path aliases ([`tsconfig.json`](../tsconfig.json)):
 
 - `@/*` → `src/*`
-- `@cerevialabs/ui/*` → `src/package/ui/*`
+- `@cerevialabs/ui/*` → `package/ui/*`
+- `@cli/components` → `cli/components`
 
-Canonical component path: `src/package/ui/components/<name>/` (not `package/components`).
+Canonical component path: `package/ui/components/<name>/` (not `package/components`).
 
 ## Boundaries
 
@@ -42,7 +43,7 @@ Canonical component path: `src/package/ui/components/<name>/` (not `package/comp
 ## `libs/` vs styled deps
 
 - **`package/ui/libs`:** libraries required to implement headless behavior (e.g. `@floating-ui/*` for Popover). Components import from `@cerevialabs/ui/libs/...`, never from the npm package name directly.
-- **Not in `libs/`:** `cn`, `lucide-react`, and other styling/icon helpers for CLI or docs-kit — import those directly in `src/cli` / `src/docs`.
+- **Not in `libs/`:** `cn`, `lucide-react`, and other styling/icon helpers for CLI or docs-kit — import those directly in `cli` / `src/docs`.
 
 ## Component patterns
 
@@ -87,7 +88,15 @@ Attrs/a11y: declarative config + `applyAttrs` / `applyA11y` utils (functions OK 
 
 ## CLI
 
-Styled React files under `src/cli/components/`. Variants, sizes, visuals live here. Behavior and a11y stay in headless. Catalog components ship both surfaces unless the spec says headless-only or styled-only. Real CLI binary is post-1.0. Import `cn` / `lucide-react` directly.
+Styled React files under `cli/components/`. Docs and app import that barrel as `@cli/components`. Variants, sizes, visuals live here. Behavior and a11y stay in headless. Catalog components ship both surfaces unless the spec says headless-only or styled-only. Import `cn` / `lucide-react` directly.
+
+The CLI binary, `cerevia.json`, and shipped styles are specified in [PRODUCT.md](./PRODUCT.md) Distribution. Docs-site demos keep importing the templates in this repo. User projects get copies from `@cerevialabs/cli`.
+
+## Publish layout
+
+Headless source is `package/ui`. Styled templates are `cli/components`. Compiled `build/`, `cli/styles/`, and the CLI package are specified in [DISTRIBUTION.md](./DISTRIBUTION.md).
+
+Publish target: `package/ui` for `@cerevialabs/ui` (source plus compiled `build/`) and `cli/` for `@cerevialabs/cli` (`components/` plus `styles/globals.css`, `styles/color-tokens.css`, and `styles/theme.css`). Explicit exports: `@cerevialabs/ui/components`, `@cerevialabs/ui/components/<name>`, `@cerevialabs/ui/utils`. No export for `internal/disclosure`. ESM, `.d.ts`, `"sideEffects": false`. Peers `react` and `react-dom` 19.
 
 ## Docs site vs docs kit
 
@@ -99,7 +108,7 @@ Styled React files under `src/cli/components/`. Variants, sizes, visuals live he
 ## Testing
 
 - Runner: **Vitest** + Testing Library + jsdom
-- Colocate: `src/package/ui/components/<name>/<name>.test.tsx`
+- Colocate: `package/ui/components/<name>/<name>.test.tsx`
 - Script: `npm test`
 - Required before marking a part/component **Completed**
 - Prefer behavior/a11y assertions over className snapshots

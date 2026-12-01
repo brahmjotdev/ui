@@ -11,16 +11,24 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
     include: [
-      "src/package/ui/**/*.test.ts",
-      "src/package/ui/**/*.test.tsx",
+      "package/ui/**/*.test.ts",
+      "package/ui/**/*.test.tsx",
+      "cli/**/*.test.ts",
       "src/docs/**/*.test.ts",
       "src/docs/**/*.test.tsx",
     ],
   },
   resolve: {
-    alias: {
-      "@": path.resolve(root, "./src"),
-      "@cerevialabs/ui": path.resolve(root, "./src/package/ui"),
-    },
+    alias: [
+      {
+        find: "@cerevialabs/ui",
+        replacement: path.resolve(root, "./package/ui"),
+      },
+      {
+        find: "@cli/components",
+        replacement: path.resolve(root, "./cli/components/index.ts"),
+      },
+      { find: /^@\//, replacement: `${path.resolve(root, "./src")}/` },
+    ],
   },
 });

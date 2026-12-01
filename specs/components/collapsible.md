@@ -5,8 +5,8 @@
 | Status   | Shipped                                                             |
 | Pattern  | `compound`                                                          |
 | Spec     | `specs/components/collapsible.md`                                   |
-| Headless | `src/package/ui/components/collapsible/`                            |
-| CLI      | `src/cli/components/collapsible.tsx` (wrappers for parts as needed) |
+| Headless | `package/ui/components/collapsible/`                            |
+| CLI      | `cli/components/collapsible.tsx` (wrappers for parts as needed) |
 | Docs     | `src/app/(content)/components/collapsible/`                         |
 
 ---
@@ -137,7 +137,7 @@ Compound convention via `applyAttrs(..., { part })`:
 ## File map
 
 ```
-src/package/ui/components/collapsible/
+package/ui/components/collapsible/
   context/
     types.ts
     hooks.ts             # useCollapsibleContext alias
@@ -150,7 +150,7 @@ src/package/ui/components/collapsible/
     attrs.ts types.ts content.tsx index.ts
   index.ts               # Collapsible.Root / .Trigger / .Content
   collapsible.test.tsx
-src/cli/components/collapsible.tsx
+cli/components/collapsible.tsx
 ```
 
 **Locked:** `context/` is a sibling of `root/` (alias only — no nested Collapsible Provider). Public API remains `Collapsible.Root` → `Disclosure.Root`. Measure lives in Disclosure `content/utils.ts`, not here.

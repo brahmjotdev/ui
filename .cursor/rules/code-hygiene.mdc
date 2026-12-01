@@ -1,6 +1,6 @@
 ---
 description: Section comments, import order, libs vs direct styled deps, exports
-globs: src/package/**/*.{ts,tsx},src/cli/**/*.{ts,tsx},src/docs/**/*.{ts,tsx}
+globs: package/**/*.{ts,tsx},cli/**/*.{ts,tsx},src/docs/**/*.{ts,tsx}
 alwaysApply: false
 ---
 

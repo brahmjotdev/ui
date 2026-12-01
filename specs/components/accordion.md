@@ -5,8 +5,8 @@
 | Status   | Shipped                                   |
 | Pattern  | `compound`                                |
 | Spec     | `specs/components/accordion.md`           |
-| Headless | `src/package/ui/components/accordion/`    |
-| CLI      | `src/cli/components/accordion.tsx`        |
+| Headless | `package/ui/components/accordion/`    |
+| CLI      | `cli/components/accordion.tsx`        |
 | Docs     | `src/app/(content)/components/accordion/` |
 
 ---
@@ -199,7 +199,7 @@ No CLI variant or size props.
 ## File map
 
 ```
-src/package/ui/components/accordion/
+package/ui/components/accordion/
   context/
     types.ts
     context.tsx
@@ -218,7 +218,7 @@ src/package/ui/components/accordion/
     attrs.ts types.ts content.tsx index.ts
   index.ts
   accordion.test.tsx
-src/cli/components/accordion.tsx
+cli/components/accordion.tsx
 src/app/(content)/components/accordion/
 ```
 

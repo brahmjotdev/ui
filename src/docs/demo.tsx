@@ -33,7 +33,7 @@ function DemoPreview({ demo, className, ...props }: DemoPreviewProps) {
 }
 
 // ------------------------------------------------
-// DEMO
+// EXPORTS
 // ------------------------------------------------
 
 export { DemoRoot, DemoPreview };

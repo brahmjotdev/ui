@@ -5,7 +5,7 @@
 "use client";
 
 import { ContentSidebar } from "./content-sidebar";
-import { ScrollArea } from "@/cli/components";
+import { ScrollArea } from "@cli/components";
 
 // ------------------------------------------------
 // CONTENT LAYOUT

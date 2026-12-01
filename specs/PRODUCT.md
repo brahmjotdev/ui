@@ -12,10 +12,17 @@ Teams need a broad, accessible React component set that is headless by default a
 
 ## Versioning
 
-- **Current package:** `0.4.0` — Button, Collapsible, Scroll Area, and Accordion (each headless + styled), docs, and agent rules. Not a major release.
-- **While building the catalog (0.x):** each shipped component or meaningful library change → **minor** bump (`0.4.0`, `0.5.0`, …). Patches for fixes within a slice.
-- **`1.0.0` only when:** the full component catalog in [INDEX.md](./components/INDEX.md) has package + CLI ready. That is the first major “ready” release.
-- Do not call the Button/Collapsible milestone v1 / 1.0 — that label is reserved for full-catalog readiness.
+One number for the git tag, `@cerevialabs/ui`, and `@cerevialabs/cli`. Current number: `0.4.0`.
+
+| What landed on `main`                                                                         | Bump  | Example           |
+| --------------------------------------------------------------------------------------------- | ----- | ----------------- |
+| A shipped catalog component, or a new public surface (npm export, CLI command, shipped theme) | minor | `0.4.0` → `0.5.0` |
+| Fix, chore, docs, rules                                                                       | patch | `0.4.0` → `0.4.1` |
+| Package ready                                                                                 | major | `1.0.0`           |
+
+**Package ready** means every component in [INDEX.md](./components/INDEX.md) is Shipped through the headless package and the CLI, and that public API is the one we keep stable. The first npm publish is still `0.x`. It is not `1.0.0`.
+
+The bump is part of the commit that lands on `main`. A feature branch does not change the version npm serves.
 
 ## Success (current / 0.x slice)
 
@@ -29,7 +36,7 @@ Teams need a broad, accessible React component set that is headless by default a
 ## Current / 0.x in scope
 
 - Headless: Button, Collapsible, Scroll Area, Accordion
-- Util: `usePresence` (+ helpers) under `src/package/ui/utils` — used by Disclosure and later Floating/overlays
+- Util: `usePresence` (+ helpers) under `package/ui/utils` — used by Disclosure and later Floating/overlays
 - Internal: Disclosure (composed by Collapsible and Accordion items; not docs/CLI product). Accordion root owns the group; each item is a Disclosure facade
 - CLI styled wrappers for Button, Collapsible, Scroll Area, and Accordion
 - Docs site pages for Button, Collapsible, Scroll Area, and Accordion (`src/app` + docs-kit under `src/docs`)
@@ -37,14 +44,15 @@ Teams need a broad, accessible React component set that is headless by default a
 - Shared utils (`mergeProps`, `useRender`, `dataAttrs`, `applyA11y`, `applyAttrs`, `useControllableState`, `usePresence`, …)
 - Vitest colocated with headless components and utils
 - Agent rules + skills for build-from-MD workflow
+- Publish `@cerevialabs/ui` and `@cerevialabs/cli` from this repo (see Distribution)
 
 ## Current / 0.x out of scope
 
 - **Presence compound component** (`Presence.Root` / `.Trigger` / `.Content`) — deleted; use util + composition
 - Rest of the component catalog in [INDEX.md](./components/INDEX.md) (backlog only)
-- Real CLI binary / `npx` install pipeline / npm publish
 - Fallow as a CI gate (local `.fallowrc.json` + `npm run fallow` is fine; do not fail PRs on it yet)
-- Design-token theming beyond existing CSS variables
+- A remote component registry, a styled npm package, and a CommonJS build
+- npm publish from any branch other than `main`
 
 ## Non-goals
 
@@ -58,7 +66,55 @@ Teams need a broad, accessible React component set that is headless by default a
 - Tailwind CSS 4, React Compiler
 - Vitest + Testing Library for headless tests
 
-## Distribution model (intent)
+## Distribution
 
-- **Headless** via `@cerevialabs/ui` (source today under `src/package/ui`)
-- **Styled** via CLI templates under `src/cli` (tooling later)
+Headless behavior is the npm package. Styled components and one theme ship inside the CLI package. `add` copies those files into the user's project. The docs site is not the install source.
+
+Headless source is `package/ui`. Styled templates are `cli/components`. The headless `build/`, `cli/styles/`, `@cerevialabs/cli`, and the fresh Next.js proof have landed. Extra themes and a custom paste stay parked in [NOTES.md](./NOTES.md) until the catalog is enough for an app. Target layout:
+
+```
+package/ui/          # @cerevialabs/ui — source, package.json, compiled build/
+cli/                 # @cerevialabs/cli
+  components/        # styled templates the CLI copies
+  styles/
+    globals.css      # z-index and breakpoint tokens
+    color-tokens.css # color aliases, imported by globals.css
+    theme.css        # one achromatic palette
+src/app + src/docs   # docs site
+```
+
+### Headless package
+
+`@cerevialabs/ui`. Compiled ESM plus `.d.ts`, published from `build/`. `"sideEffects": false`. Peer dependencies: `react` and `react-dom` at 19. No Tailwind, `cn`, or `lucide-react`.
+
+Public entries, matching how this repo already imports:
+
+- `@cerevialabs/ui/components`
+- `@cerevialabs/ui/components/<name>` for each catalog component
+- `@cerevialabs/ui/utils` — the current utils barrel
+
+`internal/disclosure` is not an export. Same publish shape as Base UI `@base-ui/react` 1.9: explicit subpaths, `sideEffects: false`, consumers get the compiled directory. We do not publish their `./internals/*` paths, and we do not add a second CommonJS build.
+
+### CLI
+
+Bin: `cerevia`. Package: `@cerevialabs/cli`. Same version as `@cerevialabs/ui`.
+
+`init` writes `cerevia.json` in the user's project. It records where files go. Omitted paths use these defaults:
+
+- `components`: `components/ui`
+- `styles`: `styles`
+
+`init` also installs `@cerevialabs/ui`, `cn`, and `lucide-react`, and copies `globals.css`, `color-tokens.css`, and `theme.css`.
+
+`theme.css` holds the values: colors, z-index, breakpoints. `color-tokens.css` maps color tokens onto those values (`--color-primary: var(--primary)`, and the same for the rest). `globals.css` imports that file and maps z-index and breakpoint tokens. Neither file includes docs-site layout CSS. The site keeps `src/styles/theme.css`, which imports `color-tokens.css` and is what `src/docs/styles.css` references. Theme value files stay on their own chain.
+
+### Commands
+
+- `cerevia init` — write `cerevia.json`, install deps, write `globals.css`, `color-tokens.css`, and `theme.css`
+- `cerevia add <component…>` — copy those styled files into the components path. Accordion and Collapsible also copy Button, because their templates import it
+
+### Release
+
+npm `latest` publishes only from `main`, and only for a git tag `vX.Y.Z` that matches both package versions. Feature branches push for a docs preview. They do not publish, and they do not get an npm dist-tag. The preview builds from source in the branch.
+
+`npm run proof` is the check that the tarball works: a fresh Next.js app outside this repo, with no path alias into it, runs `init`, `add button accordion`, and renders both. Tests inside this repo still use the TypeScript path alias, so they do not prove the publish.

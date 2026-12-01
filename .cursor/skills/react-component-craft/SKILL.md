@@ -3,7 +3,7 @@ name: react-component-craft
 description: >-
   React 19 and React Compiler-aware patterns for this library (useRender,
   composition, no default memo). Use when writing or reviewing headless or CLI
-  React components under src/package/ui or src/cli.
+  React components under package/ui or cli.
 ---
 
 # React component craft

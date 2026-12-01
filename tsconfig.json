@@ -20,7 +20,8 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@cerevialabs/ui/*": ["./src/package/ui/*"]
+      "@cerevialabs/ui/*": ["./package/ui/*"],
+      "@cli/components": ["./cli/components/index.ts"]
     }
   },
   "include": [

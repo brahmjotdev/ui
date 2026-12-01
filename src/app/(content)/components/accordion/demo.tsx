@@ -2,7 +2,7 @@
 // IMPORTS
 // ------------------------------------------------
 
-import { Accordion } from "@/cli/components";
+import { Accordion } from "@cli/components";
 
 import { ChevronDown } from "lucide-react";
 

@@ -2,7 +2,7 @@
 name: new-cli-wrapper
 description: >-
   Styled CLI wrappers over headless components (variants, sizes, data-attrs,
-  Tailwind). Use when creating or editing files under src/cli/components.
+  Tailwind). Use when creating or editing files under cli/components.
 ---
 
 # New CLI wrapper

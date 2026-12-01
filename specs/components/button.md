@@ -5,8 +5,8 @@
 | Status   | Shipped                                |
 | Pattern  | `single`                               |
 | Spec     | `specs/components/button.md`           |
-| Headless | `src/package/ui/components/button/`    |
-| CLI      | `src/cli/components/button.tsx`        |
+| Headless | `package/ui/components/button/`    |
+| CLI      | `cli/components/button.tsx`        |
 | Docs     | `src/app/(content)/components/button/` |
 
 ---
@@ -117,14 +117,14 @@ CLI adds: `data-variant`, `data-size`, `data-icon-only`.
 ## File map
 
 ```
-src/package/ui/components/button/
+package/ui/components/button/
   a11y.ts              # buttonA11ySpec (declarative)
   attrs.ts             # buttonAttrStates
   types.ts
   button.tsx
   index.ts
   button.test.tsx
-src/cli/components/button.tsx   # cn + lucide-react imported directly
+cli/components/button.tsx   # cn + lucide-react imported directly
 ```
 
 ---
